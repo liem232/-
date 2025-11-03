@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Список продуктов</title></head><body>
+<h1>Список продуктов</h1>
+<table border="1" cellpadding="6">
+  <tr><th>Название</th><th>Цена</th><th>Категория</th><th>Поставщик</th><th>Действия</th></tr>
+  <% products.forEach(product => { %>
+    <tr>
+      <td><%= product.name %></td>
+      <td><%= product.price.toFixed(2) %></td>
+      <td><%= product.Category ? product.Category.name : '-' %></td>
+      <td><%= product.Supplier ? product.Supplier.name : '-' %></td>
+      <td>
+        <form action="/delete-product/<%= product.id %>" method="POST" style="display:inline;">
+          <button type="submit">Удалить</button>
+        </form>
+        <button onclick="window.location.href='/edit-product/<%= product.id %>'">Изменить</button>
+      </td>
+    </tr>
+  <% }) %>
+</table>
+<br>
+<a href="/add-product">Добавить продукт</a> |
+<a href="/add-category">Добавить категорию</a> |
+<a href="/add-supplier">Добавить поставщика</a>
+</body></html>
